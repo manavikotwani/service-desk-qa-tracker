@@ -1,0 +1,23 @@
+id,module,account,title,expected,actual,result
+SD-01,Login,standard_user,Valid login,Inventory page shown,"Logged in to /inventory.html, Products shown, no error",Pass
+SD-02,Login,locked_out_user,Locked-out account is rejected,Lockout error message,"Stayed on login page: Epic sadface: Sorry, this user has been locked out.",Pass
+SD-03,Login,problem_user,Login succeeds,Inventory page shown,"Logged in to /inventory.html, no error",Pass
+SD-04,Login,performance_glitch_user,Login succeeds,Inventory page shown,"Logged in, normal images/prices; delay not timed in this run",Pass
+SD-05,Login,error_user,Login succeeds,Inventory page shown,"Logged in, normal-looking inventory, no error",Pass
+SD-06,Inventory,visual_user,Inventory matches standard layout and prices,"Same images, prices and layout as standard_user",Cart icon misplaced/tilted; Backpack dog placeholder image; prices differ (e.g. Bike Light $96.84 vs $9.99),Fail
+SD-07,Login,standard_user,Wrong password is rejected,Credential mismatch error,Epic sadface: Username and password do not match any user in this service,Pass
+SD-08,Login,(none),Empty username is rejected,Username required error,Epic sadface: Username is required,Pass
+SD-09,Login,standard_user,Empty password is rejected,Password required error,Epic sadface: Password is required,Pass
+SD-10,Inventory,standard_user,Six products with distinct images,"6 products, 6 distinct images","6 products, all 6 images distinct",Pass
+SD-11,Inventory,standard_user,Sort by name Z to A,Order reverses alphabetically,"Reversed correctly: Test T-Shirt first, Backpack last",Pass
+SD-12,Inventory,standard_user,Sort by price low to high,Ascending price order,"$7.99, $9.99, $15.99, $15.99, $29.99, $49.99",Pass
+SD-13,Inventory,problem_user,Product images are distinct,Each product shows its own image,All 6 products show the same dog placeholder image,Fail
+SD-14,Inventory,problem_user,Sort by name Z to A,Order reverses alphabetically,"Z to A selected but order unchanged, Backpack still first",Fail
+SD-15,Cart,problem_user,Add each of 6 products to cart,Badge increments to 6,"Bolt T-Shirt, Fleece Jacket and Test T-Shirt buttons do not respond; badge stops at 3",Fail
+SD-16,Cart,standard_user,"Add two items, verify cart, remove one","Cart lists both, then only Backpack remains","Backpack $29.99 + Bike Light $9.99 listed, badge 2; after removal only Backpack, badge 1",Pass
+SD-17,Checkout,standard_user,"Complete checkout, verify totals",Item total + tax = grand total; confirmation shown,"Item total $29.99, Tax $2.40, Total $32.39; Checkout: Complete! Thank you for your order!",Pass
+SD-18,Checkout,problem_user,Enter checkout information,"First name, last name and ZIP accepted",Typing Last Name leaves it empty and overwrites First Name with r; Error: Last Name is required; checkout impossible,Fail
+SD-19,Checkout,standard_user,Empty first name is rejected,First name required error,Error: First Name is required,Pass
+SD-20,Checkout,standard_user,Empty postal code is rejected,Postal code required error,Error: Postal Code is required,Pass
+SD-21,Inventory,standard_user,Product detail matches inventory,Name and price match; back button works,Backpack $29.99 matched; Back to products returned to inventory,Pass
+SD-22,Login,standard_user,Logout returns to login page,Login page with empty fields,"Returned to login page, username/password empty",Pass

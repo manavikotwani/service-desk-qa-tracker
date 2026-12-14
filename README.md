@@ -22,6 +22,7 @@ synthetic sample data — no employer or university data is included.
 ## Run it
 ```bash
 python3 qa_tracker.py          # print the QA execution report
+python3 saucedemo_report.py    # print the SauceDemo test run report
 python3 -m unittest -v         # run the unit tests
 ```
 
@@ -34,6 +35,18 @@ Pass: 9  Fail: 2  Blocked: 1
 Pass rate (executed only): 81.8%
 ...
 ```
+
+## SauceDemo bug hunt (manual QA on a public practice site)
+Manual black-box test run on https://www.saucedemo.com (Sauce Labs' QA demo
+store), December 14, 2026: **22 test cases executed, 17 pass / 5 fail
+(77.3% pass rate), 5 defects logged** (1 Critical, 2 High, 2 Medium), each
+failure verified against `standard_user` as a control. Highlights: checkout
+last-name field corrupts the first name and blocks checkout (`problem_user`),
+add-to-cart dead for 3 of 6 products, sort and product images broken, and
+`visual_user` prices/layout differing from standard. Full write-up in
+`SAUCEDEMO_TEST_REPORT.md`; cases and defects in `saucedemo_test_cases.csv`
+and `saucedemo_defects.csv`; SQL reporting in `saucedemo_report.py`
+(`python3 saucedemo_report.py`).
 
 ## Background
 Built to connect my FSU ITS Salesforce internship experience (sandbox
