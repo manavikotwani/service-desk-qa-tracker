@@ -1,0 +1,13 @@
+id,requirement_id,title,priority,expected_result
+TC-01,REQ-001,Chatbot answers a password-reset question,High,Bot returns approved reset steps and a help-desk link
+TC-02,REQ-001,Chatbot escalates an unknown question,High,Bot offers to create a support ticket instead of guessing
+TC-03,REQ-002,Create a support ticket with all required fields,High,Ticket created with a confirmation number
+TC-04,REQ-002,Reject a ticket missing a required field,Medium,Validation error names the missing field; no ticket created
+TC-05,REQ-003,Agent assigns a ticket,High,Status changes to In Progress and owner is saved
+TC-06,REQ-003,Ticket status transitions in order,Medium,Each transition allowed; skipping Resolved is blocked
+TC-07,REQ-004,Search tickets by keyword,Medium,Only tickets containing the keyword are returned
+TC-08,REQ-004,Filter tickets by status and priority,Medium,Only new high-priority tickets are returned
+TC-09,REQ-005,Timesheet entry totals hours correctly,High,Weekly total shows 40 hours
+TC-10,REQ-005,Reject negative timesheet hours,High,Validation error; entry is not saved
+TC-11,REQ-006,Report counts open tickets by category,Low,Counts match a manual count per category
+TC-12,REQ-006,Export report to CSV,Low,CSV downloads with headers and one row per category
